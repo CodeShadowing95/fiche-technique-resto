@@ -1,17 +1,31 @@
-package org.example;
+package fr.patrick.fiches;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import fr.patrick.fiches.enums.Allergene;
+import fr.patrick.fiches.enums.Categorie;
+import fr.patrick.fiches.enums.Unite;
+
+import java.util.Set;
+
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        Mercuriale mercuriale = new Mercuriale();
+        mercuriale.ajouter(new Ingredient("Farine", Unite.KILOGRAMME, 1.20, Set.of(Allergene.GLUTEN)));
+        mercuriale.ajouter(new Ingredient("Beurre", Unite.KILOGRAMME, 10.00, Set.of(Allergene.LAIT)));
+        mercuriale.ajouter(new Ingredient("Oeuf", Unite.PIECE, 0.30, Set.of(Allergene.OEUFS)));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+        FicheTechnique pate = new FicheTechnique("Pâte brisée", Categorie.DESSERT, 6);
+        pate.ajouter(mercuriale.trouver("farine"), 0.25);
+        pate.ajouter(mercuriale.trouver("beurre"), 0.125);
+        pate.ajouter(mercuriale.trouver("oeuf"), 1);
+
+        double coef = 4;
+        IO.println(pate.coutParPortion());
+        IO.println(pate.prixVenteConseilleHT(coef));
+        IO.println(pate.prixVenteConseilleTTC(coef));
+        IO.println(pate.tauxDeMarge(pate.prixVenteConseilleHT(coef)));
+
+        mercuriale.changerPrix("Beurre", 12);
+        IO.println(mercuriale.trouver("beurre"));
+        IO.println(pate.coutTotal());
     }
 }
